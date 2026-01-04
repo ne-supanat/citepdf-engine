@@ -32,6 +32,12 @@ def try_create_vector_index():
         )
 
 
+def get_document_paths(directory: str) -> list[str]:
+    return [
+        f"{directory}/{doc}" for doc in os.listdir(directory) if doc.endswith(".pdf")
+    ]
+
+
 def process_documents(doc_paths: list[str]) -> dict:
     for path in doc_paths:
         process_document(path)
@@ -143,11 +149,13 @@ def query_pdf(document_name, query_text, top_k=3):
 
 
 if __name__ == "__main__":
+    ## Create vector storage
     try_create_vector_index()
 
-    doc_paths = ["documents/sample.pdf"]
+    ## Process documents (extract, embedding, upsert)
+    doc_paths = get_document_paths("documents")
     process_documents(doc_paths)
 
-    # Test query
-    results = query_pdf("sample.pdf", "how many page does sample.pdf has")
-    print(results)
+    ## Test query
+    # results = query_pdf("sample.pdf", "how many page does sample.pdf has")
+    # print(results)
